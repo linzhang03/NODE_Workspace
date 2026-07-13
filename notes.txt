@@ -1,0 +1,57 @@
+Create a node API service.
+
+requirements:
+1. The API service Name: CourseManagementAPI
+2. Use ApolloServer to suport GraphQL
+3. Use Sequelize to map database tables
+
+   database connection info:
+       database: 'lin_db',
+        dialect: 'mysql',
+        username: 'dev',
+        password: 'Aldenham#4145',
+
+        localInstance: localhost: 3306
+
+    course_table:
+       Field	Type	Null	Key	Default	Extra
+        id	int	NO	PRI	NULL	auto_increment
+        longDescription	varchar(245)	NO		NULL	
+        iconUrl	varchar(245)	NO		NULL	
+        lessonsCount	int	NO		NULL	
+        category	varchar(45)	NO		NULL	
+        seqNo	int	NO		NULL	
+        url	varchar(145)	NO		NULL	
+        price	decimal(10,2)	YES		NULL	
+        description	varchar(145)	NO		NULL	
+        promo	tinyint	YES		NULL	
+
+    lesson_table:    
+    Field	Type	Null	Key	Default	Extra
+    id	int	NO	PRI	NULL	auto_increment
+    description	varchar(145)	NO		NULL	
+    duration	varchar(45)	NO		NULL	
+    seqNo	int	NO		NULL	
+    courseId	int	NO	MUL	NULL	
+    videoId	varchar(245)	YES		NULL	
+
+    Note: courseId is foreignKey 
+
+user_table:  
+    Field	Type	Null	Key	Default	Extra
+    id	int	NO	PRI	NULL	auto_increment
+    name	varchar(255)	NO		NULL	
+    createdAt	datetime	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+    updatedAt	datetime	YES		CURRENT_TIMESTAMP	DEFAULT_GENERATED
+    email	varchar(45)	YES		NULL	
+    password	varchar(45)	YES		NULL	
+
+4. Use Typescript
+
+5. Using component injection
+
+6. Login endpoint: Using e-mail and password to enable user login. If found in user_table, create and return a JWT token based on e-mail and password
+
+7. return all cousers if request header includes a JWT token that include an e-mail and password
+
+

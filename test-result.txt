@@ -1,0 +1,242 @@
+===================================
+
+  API TEST RESULTS
+
+===================================
+
+
+
+=== TEST 1: Login ===
+
+Endpoint: POST http://localhost:4002/graphql
+
+Mutation: login(email, password)
+
+Credentials: lin_zhang8@yahoo.com / test1
+
+
+
+Response:
+{
+  "data": {
+    "login": {
+      "token": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imxpbl96aGFuZzhAeWFob28uY29tIiwicGFzc3dvcmQiOiJ0ZXN0MSIsImlhdCI6MTc4MzcyMDg4NCwiZXhwIjoxNzgzODA3Mjg0fQ.U9B8BAB7RjPeA9qEtJC4FLDO4beNI4HTlYMuygbSm5g",
+      "user": {
+        "id": "1",
+        "name": "Devin Boyer",
+        "email": "lin_zhang8@yahoo.com"
+      }
+    }
+  }
+}
+
+✅ PASS: Login successful, token received
+
+Token: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJlbWFpbCI6Imxpbl96aGFuZzhAeWFob28uY29tIiwicGFzc3dvcmQiOiJ0ZXN0MSIsImlhdCI6MTc4MzcyMDg4NCwiZXhwIjoxNzgzODA3Mjg0fQ.U9B8BAB7RjPeA9qEtJC4FLDO4beNI4HTlYMuygbSm5g
+
+
+
+=== TEST 2a: Retrieve Courses WITHOUT Token (should fail) ===
+
+Endpoint: POST http://localhost:4002/graphql
+
+Headers: Content-Type: application/json
+
+(no Authorization header)
+
+
+
+Response:
+{
+  "errors": [
+    {
+      "message": "Invalid or missing JWT token",
+      "locations": [
+        {
+          "line": 1,
+          "column": 9
+        }
+      ],
+      "path": [
+        "courses"
+      ],
+      "extensions": {
+        "code": "UNAUTHENTICATED",
+        "exception": {
+          "stacktrace": [
+            "AuthenticationError: Invalid or missing JWT token",
+            "    at Object.courses (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\src\\graphql\\resolvers.ts:13:15)",
+            "    at field.resolve (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\apollo-server-core\\src\\utils\\schemaInstrumentation.ts:106:18)",
+            "    at executeField (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\graphql\\execution\\execute.js:733:20)",
+            "    at executeFields (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\graphql\\execution\\execute.js:653:22)",
+            "    at executeOperation (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\graphql\\execution\\execute.js:579:14)",
+            "    at execute (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\graphql\\execution\\execute.js:309:20)",
+            "    at execute (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\apollo-server-core\\src\\requestPipeline.ts:504:34)",
+            "    at processGraphQLRequest (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\apollo-server-core\\src\\requestPipeline.ts:410:28)",
+            "    at processTicksAndRejections (node:internal/process/task_queues:104:5)",
+            "    at async processHTTPRequest (F:\\Snorkel\\agents\\UI_Project_Build\\workspace\\CourseManagementAPI\\node_modules\\apollo-server-core\\src\\runHttpQuery.ts:437:24)"
+          ]
+        }
+      }
+    }
+  ],
+  "data": null
+}
+
+✅ PASS: Correctly rejected with message: "Invalid or missing JWT token"
+
+
+
+=== TEST 2b: Retrieve Courses WITH Token (should succeed) ===
+
+Endpoint: POST http://localhost:4002/graphql
+
+Headers: Content-Type: application/json
+
+Headers: Authorization: Bearer <token>
+
+
+
+Response:
+{
+  "data": {
+    "courses": [
+      {
+        "id": "1",
+        "description": "Serverless Angular with Firebase Course",
+        "category": "ADVANCED",
+        "longDescription": "Serveless Angular with Firestore, Firebase Storage & Hosting, Firebase Cloud Functions & AngularFire"
+      },
+      {
+        "id": "2",
+        "description": "Angular Core Deep Dive",
+        "category": "ADVANCED",
+        "longDescription": "A detailed walk-through of the most important part of Angular - the Core and Common modules"
+      },
+      {
+        "id": "3",
+        "description": "RxJs In Practice Course",
+        "category": "BEGINNER",
+        "longDescription": "Understand the RxJs Observable pattern, learn the RxJs Operators via practical examples tt"
+      },
+      {
+        "id": "4",
+        "description": "NgRx (with NgRx Data) - The Complete Guide",
+        "category": "BEGINNER",
+        "longDescription": "Learn the modern Ngrx Ecosystem, including NgRx Data, Store, Effects, Router Store, Ngrx Entity, and Dev Tools."
+      },
+      {
+        "id": "5",
+        "description": "Angular for Beginners",
+        "category": "BEGINNER",
+        "longDescription": "Establish a solid layer of fundamentals, learn whats under the hood of Angular"
+      },
+      {
+        "id": "6",
+        "description": "Angular Security Course - Web Security Fundamentals",
+        "category": "BEGINNER",
+        "longDescription": "Learn Web Security Fundamentals and apply them to defend an Angular / Node Application from multiple types of attacks."
+      },
+      {
+        "id": "7",
+        "description": "Angular PWA - Progressive Web Apps Course",
+        "category": "ADVANCED",
+        "longDescription": "Learn Angular Progressive Web Applications, build the future of the Web Today. yes"
+      },
+      {
+        "id": "8",
+        "description": "Angular Advanced Library Laboratory: Build Your Own Library",
+        "category": "ADVANCED",
+        "longDescription": "Learn Advanced Angular functionality typically used in Library Development. Advanced Components, Directives, Testing, Npm, more"
+      },
+      {
+        "id": "9",
+        "description": "The Complete Typescript Course",
+        "category": "BEGINNER",
+        "longDescription": "Complete Guide to Typescript From Scratch: Learn the language in-depth and use it to build a Node REST API."
+      },
+      {
+        "id": "11",
+        "description": "Angular Material Course",
+        "category": "BEGINNER",
+        "longDescription": "Build Applications with the official Angular Widget Library"
+      },
+      {
+        "id": "12",
+        "description": "Angular Testing Course",
+        "category": "BEGINNER",
+        "longDescription": "In-depth guide to Unit Testing and E2E Testing of Angular Applications"
+      },
+      {
+        "id": "14",
+        "description": "NestJs In Practice (with MongoDB)",
+        "category": "BEGINNER",
+        "longDescription": "Build a modern REST backend using Typescript, MongoDB and the familiar Angular API."
+      },
+      {
+        "id": "16",
+        "description": "Stripe Payments In Practice",
+        "category": "BEGINNER",
+        "longDescription": "Build your own ecommerce store & membership website with Firebase, Stripe and Express"
+      },
+      {
+        "id": "17",
+        "description": "Reactive Angular Course",
+        "category": "BEGINNER",
+        "longDescription": "How to build Angular applications in Reactive style using plain RxJs - Patterns and Anti-Patterns test"
+      }
+    ]
+  }
+}
+
+✅ PASS: Retrieved 14 courses successfully
+
+
+
+Courses summary:
+
+  - [1] Serverless Angular with Firebase Course (ADVANCED)
+
+  - [2] Angular Core Deep Dive (ADVANCED)
+
+  - [3] RxJs In Practice Course (BEGINNER)
+
+  - [4] NgRx (with NgRx Data) - The Complete Guide (BEGINNER)
+
+  - [5] Angular for Beginners (BEGINNER)
+
+  - [6] Angular Security Course - Web Security Fundamentals (BEGINNER)
+
+  - [7] Angular PWA - Progressive Web Apps Course (ADVANCED)
+
+  - [8] Angular Advanced Library Laboratory: Build Your Own Library (ADVANCED)
+
+  - [9] The Complete Typescript Course (BEGINNER)
+
+  - [11] Angular Material Course (BEGINNER)
+
+  - [12] Angular Testing Course (BEGINNER)
+
+  - [14] NestJs In Practice (with MongoDB) (BEGINNER)
+
+  - [16] Stripe Payments In Practice (BEGINNER)
+
+  - [17] Reactive Angular Course (BEGINNER)
+
+
+
+===================================
+
+  TEST SUMMARY
+
+===================================
+
+Test 1 (Login):              ✅ PASS
+
+Test 2a (No token rejected): ✅ PASS
+
+Test 2b (With token OK):     ✅ PASS
+
+
+
+OVERALL: ✅ ALL TESTS PASSED

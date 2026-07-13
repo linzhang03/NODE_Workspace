@@ -1,0 +1,2 @@
+1. add an endpoint to update a course
+   updating course: longDescription and category by id

@@ -1,0 +1,22 @@
+- generic [ref=e3]:
+  - generic [ref=e4]:
+    - img [ref=e6]
+    - generic [ref=e11]:
+      - generic [ref=e12]:
+        - heading "Ready to explore your graph?" [level=1] [ref=e13]
+        - paragraph [ref=e14]: Get a free private query console and schema-generated docs for your graph in Apollo Studio.
+      - link "Query your server" [ref=e15] [cursor=pointer]:
+        - /url: https://studio.apollographql.com/sandbox?endpoint=http%3A%2F%2Flocalhost%3A4002%2Fgraphql
+      - generic [ref=e16]:
+        - checkbox "Automatically redirect to Studio next time" [ref=e17]
+        - text: Automatically redirect to Studio next time
+      - generic [ref=e18]:
+        - paragraph [ref=e19]: "Or, query this graph directly:"
+        - generic [ref=e20]:
+          - text: $
+          - generic [ref=e21]: "curl --request POST \\ --header 'content-type: application/json' \\ --url http://localhost:4002/graphql \\ --data '{\"query\":\"query { __typename }\"}'"
+  - generic [ref=e22]:
+    - img "info-icon" [ref=e23]
+    - text: This page can be customized or hidden. Learn more in the
+    - link "Apollo Server Docs" [ref=e24] [cursor=pointer]:
+      - /url: https://www.apollographql.com/docs/apollo-server/api/plugin/landing-pages/

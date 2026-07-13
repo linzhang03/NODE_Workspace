@@ -1,0 +1,13 @@
+Test and verify the API service at http://localhost:4002
+
+test data: {  "email": "lin_zhang8@yahoo.com",
+  "password": "test1",
+}
+
+1. verify login. After get the token back. Saving the token for next tests
+
+2. test and verify to retrieve all course.
+    1. first without the token, failed
+    2. with the token, all courses are returned
+
+3. save all log to test-result.txt
